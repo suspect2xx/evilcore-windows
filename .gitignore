@@ -1,0 +1,18 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+dist-setup/
+Microsoft/
+
+# Downloaded VPN core binaries (fetch via scripts/fetch-cores.ps1)
+bin/*.exe
+bin/*.dll
+
+# Generated installer payload & vendor binaries (created by npm run build)
+installer/payload/
+installer/vendor/
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db

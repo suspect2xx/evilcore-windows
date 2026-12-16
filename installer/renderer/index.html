@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EvilCore Setup</title>
+  <link rel="stylesheet" href="installer.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="titlebar">
+      <div class="titlebar-brand">
+        <img class="brand-logo" src="../assets/icon.png" alt="EvilCore" width="20" height="20" />
+        <span class="brand-title">EvilCore Setup</span>
+      </div>
+      <div class="titlebar-actions">
+        <button id="btn-min" class="win-btn" title="Свернуть" type="button">
+          <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2 6h8" stroke="currentColor" stroke-width="1.3"/></svg>
+        </button>
+        <button id="btn-close" class="win-btn win-close" title="Закрыть" type="button">
+          <svg width="12" height="12" viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="setup">
+      <section id="view-setup" class="view active">
+        <div class="hero">
+          <img class="hero-logo" src="../assets/icon.png" alt="EvilCore" width="64" height="64" />
+          <div class="hero-text">
+            <h1 id="install-title">Установка EvilCore</h1>
+            <p class="hero-sub">VPN-клиент для Windows · VLESS + Reality · <span id="app-version">v1.1.0</span></p>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block-label">Папка установки</div>
+          <div class="path-row">
+            <input id="install-path" class="input" spellcheck="false" autocomplete="off" />
+            <button id="btn-browse" class="btn" type="button">Обзор</button>
+          </div>
+          <div class="block-hint">Установка для текущего пользователя — права администратора не требуются.</div>
+        </div>
+
+        <div class="block">
+          <div class="row-list">
+            <div class="row-item">
+              <div>
+                <div class="row-main">Ярлык на рабочем столе</div>
+                <div class="row-sub">Быстрый доступ к EvilCore</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="opt-desktop" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="row-item">
+              <div>
+                <div class="row-main">Запускать при входе в Windows</div>
+                <div class="row-sub">Автоматически открывать клиент</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="opt-autostart" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="row-item">
+              <div>
+                <div class="row-main">Запустить после установки</div>
+                <div class="row-sub">Открыть EvilCore сразу</div>
+              </div>
+              <label class="switch">
+                <input type="checkbox" id="opt-launch" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="error-banner hidden" id="setup-error"></div>
+
+        <div class="actions">
+          <div class="actions-meta">
+            <span id="setup-size">Размер: —</span>
+            <span class="dot-sep">·</span>
+            <span>≈ 1 минута</span>
+          </div>
+          <button id="btn-install" class="btn btn-white btn-big" type="button">Установить</button>
+        </div>
+      </section>
+
+      <section id="view-progress" class="view">
+        <div class="progress-hero">
+          <div class="spinner"></div>
+          <h1 id="progress-title">Установка EvilCore</h1>
+          <p class="hero-sub" id="progress-stage">Подготовка…</p>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-head">
+            <span>Прогресс</span>
+            <span id="progress-percent">0%</span>
+          </div>
+          <div class="bar"><div class="bar-fill" id="progress-fill"></div></div>
+          <div class="progress-log" id="progress-log"></div>
+        </div>
+      </section>
+
+      <section id="view-done" class="view">
+        <div class="done-icon">✓</div>
+        <h1 id="done-title">EvilCore установлен</h1>
+        <p class="hero-sub" id="done-sub">Приложение готово к работе.</p>
+        <div class="done-path" id="done-path"></div>
+        <div class="actions center">
+          <button id="btn-finish" class="btn btn-big" type="button">Закрыть</button>
+          <button id="btn-run" class="btn btn-white btn-big" type="button">Запустить EvilCore</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="setup-footer">
+      <span>evilcorevpn</span>
+      <span class="dot-sep">·</span>
+      <span>главный разработчик <span class="accent">@LoadLibraly</span></span>
+    </footer>
+  </div>
+
+  <script src="installer.js"></script>
+</body>
+</html>

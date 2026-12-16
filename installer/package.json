@@ -1,0 +1,52 @@
+{
+  "name": "evilcore-setup",
+  "productName": "EvilCore Setup",
+  "version": "1.1.0",
+  "description": "EvilCore custom installer",
+  "main": "main.js",
+  "author": "EvilCore",
+  "build": {
+    "appId": "com.evilcore.setup",
+    "productName": "EvilCore Setup",
+    "electronVersion": "33.4.11",
+    "npmRebuild": false,
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "assets/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "payload/app.7z",
+        "to": "payload/app.7z"
+      },
+      {
+        "from": "payload/meta.json",
+        "to": "payload/meta.json"
+      },
+      {
+        "from": "vendor/7za.exe",
+        "to": "vendor/7za.exe"
+      }
+    ],
+    "directories": {
+      "output": "../dist-setup"
+    },
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": false
+    },
+    "nsis": {
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico"
+    },
+    "portable": {
+      "artifactName": "EvilCore-Setup-${version}.${ext}",
+      "requestExecutionLevel": "user"
+    }
+  }
+}
