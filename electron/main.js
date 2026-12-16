@@ -434,6 +434,12 @@ app.whenReady().then(() => {
     return runtimeState.hideSubUrl;
   });
 
+  ipcMain.handle("sub:set-autoupdate", (_, enabled) => {
+    runtimeState.autoUpdateSub = Boolean(enabled);
+    persistState();
+    return runtimeState.autoUpdateSub;
+  });
+
   ipcMain.handle("vpn:test", async (_, server) => {
     const target = resolveTrustedServer(server);
     if (!target?.outbound) {

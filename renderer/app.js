@@ -19,6 +19,7 @@ let state = {
   subUrl: "",
   subUpdatedAt: null,
   hideSubUrl: false,
+  autoUpdateSub: true,
   autoTest: true,
   showUrl: false,
   bypassRu: true,
@@ -591,22 +592,34 @@ function applySubscriptionResult(res) {
   applyProfileState(res, { updateConnection: false, pingAfter: true });
 }
 
-async function runSubscriptionLoad(loader) {
-  showSubError("");
-  const refreshBtn = $("btn-refresh-sub");
-  if (refreshBtn) {
-    refreshBtn.disabled = true;
-    refreshBtn.textContent = "Обновление...";
+async function runSubscriptionLoad(loader, { silent = false } = {}) {
+  if (!silent) showSubError("");
+  const buttons = [
+    { el: $("btn-refresh-sub"), idle: "Обновить" },
+    { el: $("btn-servers-refresh"), idle: "Обновить подписку" },
+  ];
+  for (const b of buttons) {
+    if (b.el) {
+      b.el.disabled = true;
+      b.el.textContent = "Обновление...";
+    }
   }
   try {
     const res = await loader();
     applySubscriptionResult(res);
   } catch (err) {
-    showSubError(err?.message || String(err));
+    const msg = err?.message || String(err);
+    if (silent) {
+      appendLog(`[EvilCore] Автообновление подписки не удалось: ${msg}`);
+    } else {
+      showSubError(msg);
+    }
   } finally {
-    if (refreshBtn) {
-      refreshBtn.disabled = false;
-      refreshBtn.textContent = "Обновить";
+    for (const b of buttons) {
+      if (b.el) {
+        b.el.disabled = false;
+        b.el.textContent = b.idle;
+      }
     }
   }
 }
@@ -620,12 +633,12 @@ async function fetchSubUrl(url) {
   await runSubscriptionLoad(() => api.fetchSub(clean));
 }
 
-async function refreshSubscription() {
+async function refreshSubscription({ silent = false } = {}) {
   if (!state.subUrl) {
-    showSubError("Сначала сохраните ссылку подписки.");
+    if (!silent) showSubError("Сначала сохраните ссылку подписки.");
     return;
   }
-  await runSubscriptionLoad(() => api.refreshSub());
+  await runSubscriptionLoad(() => api.refreshSub(), { silent });
 }
 
 async function saveSubUrl() {
@@ -650,6 +663,7 @@ async function saveSubUrl() {
 
 function fillSettings(st) {
   $("chk-hide-url").checked = Boolean(st.hideSubUrl);
+  $("chk-auto-update-sub").checked = st.autoUpdateSub !== false;
   $("chk-auto-test").checked = st.autoTest !== false;
   $("chk-ipv6").checked = Boolean(st.ipv6);
   $("inp-dns1").value = st.dnsPrimary || "";
@@ -856,6 +870,7 @@ async function init() {
 
   $("btn-save-sub").addEventListener("click", () => saveSubUrl());
   $("btn-refresh-sub").addEventListener("click", () => refreshSubscription());
+  $("btn-servers-refresh").addEventListener("click", () => refreshSubscription());
   $("btn-toggle-url").addEventListener("click", () => {
     const current = $("sub-input").value;
     state.showUrl = !state.showUrl;
@@ -941,6 +956,9 @@ async function init() {
     state.showUrl = false;
     applySubInput();
   });
+  $("chk-auto-update-sub").addEventListener("change", async (e) => {
+    state.autoUpdateSub = await api.setAutoUpdateSub(e.target.checked);
+  });
   $("chk-auto-test").addEventListener("change", async (e) => {
     state.autoTest = await api.setAutoTest(e.target.checked);
   });
@@ -1013,6 +1031,7 @@ async function init() {
   state.subUrl = initSt.subUrl || "";
   state.subUpdatedAt = initSt.subUpdatedAt || null;
   state.hideSubUrl = Boolean(initSt.hideSubUrl);
+  state.autoUpdateSub = initSt.autoUpdateSub !== false;
   state.autoTest = initSt.autoTest !== false;
   state.bypassRu = initSt.bypassRu !== false;
   state.bypassPresets = initSt.bypassPresets || [];
@@ -1059,7 +1078,17 @@ async function init() {
   renderSidebarSub();
   renderServers();
   updateConnectionUI();
-  if (state.servers.length) runPingAll();
+  if (state.autoUpdateSub && state.subUrl) {
+    refreshSubscription({ silent: true });
+  } else if (state.servers.length) {
+    runPingAll();
+  }
+
+  setInterval(() => {
+    if (state.autoUpdateSub && state.subUrl) {
+      refreshSubscription({ silent: true });
+    }
+  }, 6 * 60 * 60 * 1000);
 
   const splash = $("splash");
   if (splash) {

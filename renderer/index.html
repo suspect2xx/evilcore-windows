@@ -157,6 +157,7 @@
               <p class="page-sub">Доступные узлы из вашей подписки</p>
             </div>
             <div class="page-actions">
+              <button id="btn-servers-refresh" class="btn" type="button">Обновить подписку</button>
               <button id="btn-ping-all" class="btn" type="button">Проверить пинг</button>
               <button id="btn-auto-best" class="btn btn-white" type="button">Автовыбор</button>
             </div>
@@ -229,6 +230,16 @@
                   <div class="row-sub" id="sub-updated">Ещё не обновлялась</div>
                 </div>
                 <button id="btn-refresh-sub" class="btn btn-white" type="button">Обновить</button>
+              </div>
+              <div class="row-item">
+                <div>
+                  <div class="row-main">Автообновление подписки</div>
+                  <div class="row-sub">Автоматически обновлять серверы при запуске и раз в 6 часов</div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="chk-auto-update-sub" checked />
+                  <span class="slider"></span>
+                </label>
               </div>
             </div>
             <div class="error-banner hidden" id="sub-error"></div>

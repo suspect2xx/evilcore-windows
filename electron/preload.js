@@ -11,6 +11,7 @@ contextBridge.exposeInMainWorld("evilcore", {
   fetchSub: (url) => ipcRenderer.invoke("sub:fetch", url),
   refreshSub: () => ipcRenderer.invoke("sub:refresh"),
   setHideSubUrl: (hidden) => ipcRenderer.invoke("sub:set-hide", hidden),
+  setAutoUpdateSub: (enabled) => ipcRenderer.invoke("sub:set-autoupdate", enabled),
   pingServers: (servers) => ipcRenderer.invoke("vpn:ping-all", servers),
   testServer: (server) => ipcRenderer.invoke("vpn:test", server),
   testTunnel: (server) => ipcRenderer.invoke("vpn:test-tunnel", server),

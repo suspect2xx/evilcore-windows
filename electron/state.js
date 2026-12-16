@@ -13,6 +13,7 @@ let runtimeState = {
   subUrl: "",
   subUpdatedAt: null,
   hideSubUrl: false,
+  autoUpdateSub: true,
   autoTest: true,
   servers: [],
   userInfo: null,
@@ -39,6 +40,7 @@ const PERSISTED_KEYS = [
   "activeProfileId",
   "selectedServerId",
   "hideSubUrl",
+  "autoUpdateSub",
   "autoTest",
   "bypassRu",
   "bypassPresets",
@@ -265,6 +267,8 @@ function loadSavedState(userDataDir, safeStorage) {
       : null;
   syncActiveProfile();
   runtimeState.hideSubUrl = Boolean(parsed.hideSubUrl);
+  runtimeState.autoUpdateSub =
+    parsed.autoUpdateSub !== undefined ? Boolean(parsed.autoUpdateSub) : true;
   runtimeState.autoTest = parsed.autoTest !== undefined ? Boolean(parsed.autoTest) : true;
   runtimeState.bypassRu = parsed.bypassRu !== undefined ? Boolean(parsed.bypassRu) : true;
   runtimeState.bypassPresets = sanitizePresetIds(parsed.bypassPresets);

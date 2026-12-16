@@ -498,3 +498,105 @@ html, body {
   color: var(--muted);
   font-weight: 600;
 }
+
+
+/* ------------------------------------------------------------------ */
+/* Festive New Year Theme                                              */
+/* ------------------------------------------------------------------ */
+
+.snow-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+.festive-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: #bae6fd;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+}
+
+.garland {
+  position: fixed;
+  top: 40px;
+  left: 1px;
+  right: 1px;
+  height: 22px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-start;
+  padding: 0 10px;
+  pointer-events: none;
+  z-index: 45;
+  overflow: hidden;
+}
+
+.garland::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: -8px;
+  right: -8px;
+  height: 16px;
+  border-bottom: 1.5px solid rgba(161, 161, 170, 0.28);
+  border-radius: 50%;
+}
+
+.garland-bulb {
+  position: relative;
+  width: 7px;
+  height: 10px;
+  margin-top: var(--bulb-drop, 6px);
+  border-radius: 50% 50% 55% 55%;
+  background: var(--bulb-color, #ffd166);
+  box-shadow:
+    0 0 8px var(--bulb-glow, rgba(255, 209, 102, 0.75)),
+    0 0 16px var(--bulb-glow, rgba(255, 209, 102, 0.45));
+  animation: garland-twinkle 2.4s ease-in-out infinite;
+  animation-delay: var(--bulb-delay, 0s);
+}
+
+.garland-bulb::before {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 3px;
+  border-radius: 2px 2px 0 0;
+  background: #3f3f46;
+}
+
+@keyframes garland-twinkle {
+  0%, 100% {
+    opacity: 0.95;
+    transform: scale(1);
+    filter: brightness(1.1);
+  }
+  50% {
+    opacity: 0.42;
+    transform: scale(0.92);
+    filter: brightness(0.75);
+  }
+}
+
+body.festive-on .app {
+  background:
+    radial-gradient(600px 260px at 82% -10%, rgba(56, 189, 248, 0.08), transparent 65%),
+    radial-gradient(500px 220px at 18% 95%, rgba(239, 68, 68, 0.05), transparent 60%),
+    var(--bg);
+}
+
+body.festive-on .hero-logo {
+  box-shadow: 0 0 24px rgba(125, 211, 252, 0.14);
+}

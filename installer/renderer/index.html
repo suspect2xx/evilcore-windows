@@ -3,15 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
   <title>EvilCore Setup</title>
   <link rel="stylesheet" href="installer.css" />
 </head>
 <body>
   <div class="app">
+    <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
     <header class="titlebar">
       <div class="titlebar-brand">
         <img class="brand-logo" src="../assets/icon.png" alt="EvilCore" width="20" height="20" />
         <span class="brand-title">EvilCore Setup</span>
+        <span class="festive-badge" aria-hidden="true">❄ 2027</span>
       </div>
       <div class="titlebar-actions">
         <button id="btn-min" class="win-btn" title="Свернуть" type="button">
@@ -22,6 +25,7 @@
         </button>
       </div>
     </header>
+    <div class="garland" id="garland" aria-hidden="true"></div>
 
     <main class="setup">
       <section id="view-setup" class="view active">
@@ -124,6 +128,7 @@
     </footer>
   </div>
 
+  <script src="festive.js"></script>
   <script src="installer.js"></script>
 </body>
 </html>
